@@ -58,12 +58,12 @@ class RainbowRobotMax extends RainbowRobot
     {
         parent::__construct();
         $this->strings = [
-            'r' => '',
-            'v' => '',
-            'b' => '',
-            'g' => '',
-            'y' => '',
-            'o' => '',
+            'r' => 0,
+            'v' => 0,
+            'b' => 0,
+            'g' => 0,
+            'y' => 0,
+            'o' => 0,
         ];
     }
 
@@ -76,12 +76,12 @@ class RainbowRobotMax extends RainbowRobot
         // Read the file and aggregate strings.
         $fp = fopen($filepath, 'r');
         while (false !== $char = fgetc($fp)) {
-            $this->strings[$char] .= $char;
+            $this->strings[$char]++;
         }
         fclose($fp);
-        foreach ($this->strings as $string) {
-            for ($i = 0; $i < strlen($string); $i++) {
-                yield $string[$i];
+        foreach ($this->strings as $letter => $total) {
+            for ($i = 0; $i < $total; $i++) {
+                yield $letter;
             }
         }
     }

@@ -72,13 +72,6 @@ class Bucket {
 
         return $this;
     }
-
-    public function removeItem($id): Bucket
-    {
-        unset($this->items[$id]);
-
-        return $this;
-    }
 }
 
 
